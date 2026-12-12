@@ -1,0 +1,5 @@
+{
+  "name": "opencode-lsp-check",
+  "version": "0.1.0",
+  "description": "Session-start language detection and diagnostics for OpenCode V2: runs tsc/pyright/cargo check automatically and injects errors into context."
+}

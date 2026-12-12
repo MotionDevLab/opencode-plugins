@@ -8,6 +8,7 @@ reference only, not maintained here).
 |---|---|---|
 | [`opencode-session-autosave`](packages/opencode-session-autosave/) | V1, stable | `@motiondevlab/opencode-session-autosave@0.1.0` |
 | [`opencode-git-noninteractive-env`](packages/opencode-git-noninteractive-env/) | **V1 only** (V2 needs a `create.before` rewrite, see package README) | `@motiondevlab/opencode-git-noninteractive-env@0.1.0` |
+| [`opencode-lsp-check`](packages/opencode-lsp-check/) | **V2 only** (`setup` + context hook) | `@motiondevlab/opencode-lsp-check@0.1.0` (planned; see [plan](docs/plans/2026-12-13-opencode-lsp-check.md)) |
 
 ## Fresh-machine install
 
@@ -15,8 +16,12 @@ reference only, not maintained here).
    package README).
 2. Autosave: nothing else — `/autosave` + `/snapshot-session` self-install on
    first load. Git-env: add `"disabled_hooks": ["non-interactive-env"]` to the
-   `[opencode]` block of `~/.omo/omo.jsonc`.
-3. **Restart OpenCode** after install or update (plugins load once at startup).
+   `[opencode]` block of `~/.omo/omo.jsonc`. Lsp-check (V2 only, `plugins`
+   key): nothing else — no self-installs; until published, point the entry at
+   a local clone path (see package README).
+3. **Restart OpenCode** after install or update (plugins load once at startup;
+   for V2 GUI installs also `opencode reload` + touch the plugin file, or
+   `opencode service restart`, since the background service outlives the app).
 
 ## Install mechanics
 
@@ -28,6 +33,8 @@ subdirectories — hence one npm package per plugin rather than git-URL installs
 OpenCode V1 does NOT extract commands from npm plugin packages, so
 `opencode-session-autosave` self-installs its bundled commands on load
 (write-if-missing; user edits win). Precedent: `opencode-supermemory` CLI.
+`opencode-lsp-check` is V2-only and uses the V2 `plugins` array (npm specs
+and local directory paths both accepted); it self-installs nothing.
 
 ## Maintainer: publishing
 
@@ -38,6 +45,7 @@ Auth is a granular token in `~/.npmrc` (bypasses 2FA for publish).
 ```bash
 npm publish -w @motiondevlab/opencode-session-autosave --access public
 npm publish -w @motiondevlab/opencode-git-noninteractive-env --access public
+# (planned) npm publish -w @motiondevlab/opencode-lsp-check --access public
 ```
 
 Note: `npm publish` must run via `-w` from the repo root — bare
