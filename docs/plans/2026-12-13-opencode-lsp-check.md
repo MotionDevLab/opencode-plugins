@@ -1,6 +1,6 @@
 # Plan: add `opencode-lsp-check` (session-start LSP autorun) to this monorepo
 
-Status: plan + local package (2026-12-13). Committed locally (`dd45f7e`, ahead 1); not yet pushed or published.
+Status: plan + package (2026-12-13). Committed and pushed to `origin/main`; npm publish pending (step 6).
 Origin: the live loose plugin at `~/.config/opencode/plugins/lsp-check.ts`
 (V2 setup/context-hook shape), proven end-to-end in a restarted GUI server,
 incl. the intent-gate and error-only refinements described below.
@@ -104,7 +104,7 @@ hooks fail-open (try/catch; diagnostics are advisory, never block a turn).
    failures, live Test 1 passed on packaged JS; Test 2 unchanged from loose run.)
 5. [x] Commit locally (`feat(plugins): add opencode-lsp-check (V2 session-start
    diagnostics)`, secret scan clean) — done 2026-12-13.
-   [ ] Push to `origin/main` (awaiting explicit go). Rollback for step 4 if
+   [x] Pushed to `origin/main` (2026-12-13). Rollback for step 4 if
    needed: remove the package entry, restore the `.bak` loose file, reload.
 6. [ ] Publish: `npm publish -w @motiondevlab/opencode-lsp-check --access public`
    from repo root (existing `~/.npmrc` token). Record version/date in root
